@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Personal portfolio of Rajitha Palani, 2nd-year B.Tech Artificial Intelligence and Machine Learning student at QIS College of Engineering and Technology."
+  />
+  <meta name="author" content="Rajitha Palani" />
+  <title>Rajitha Palani | B.Tech AI &amp; ML Portfolio</title>
+
+  <!-- Inline SVG favicon (prevents 404 for favicon.ico) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2306b6d4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E"
+  />
+
+  <!-- Google Fonts (gracefully falls back to system fonts when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Apply saved theme before first paint to prevent flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('portfolio-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Portfolio Home">
+        <span class="brand-mark" aria-hidden="true">&lt;AI/&gt;</span>
+        <span class="brand-text">Rajitha<span class="brand-accent">.ml</span></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#career-objective" class="nav-link">Objective</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#certifications" class="nav-link">Certifications</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle light and dark theme"
+          title="Switch theme"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="assets/resume.pdf"
+          download="Rajitha_Palani_Resume.pdf"
+          class="btn btn-primary btn-sm nav-resume-btn"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="navMenu"
+        >
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==================== HOME / HERO & PROFILE ==================== -->
+    <section class="hero section" id="home">
+      <canvas class="neural-canvas" id="neuralCanvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Column: Intro & CTAs -->
+        <div class="hero-content reveal">
+          <!-- EDIT: Update your current availability status -->
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>[Your Availability — e.g., Open to Internships &amp; Placements]</span>
+          </div>
+
+          <p class="hero-eyebrow">Hello, recruiters &amp; engineers — I&apos;m</p>
+          <h1 class="hero-title">
+            <span class="gradient-text">Rajitha Palani</span>
+          </h1>
+
+          <div class="hero-role" aria-live="polite">
+            <span class="role-prefix">B.Tech AI &amp; ML ·</span>
+            <span class="typed-text" id="typedRole">2nd-Year Student</span>
+            <span class="typed-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero-description">
+            2nd-year <strong>B.Tech</strong> student in <strong>Artificial Intelligence and Machine Learning</strong>
+            at <strong>QIS College of Engineering and Technology</strong>, building my foundation in
+            <strong>Python</strong>, <strong>Java</strong>, <strong>C</strong>, and <strong>SQL</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a
+              href="assets/resume.pdf"
+              download="Rajitha_Palani_Resume.pdf"
+              class="btn btn-primary btn-lg"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+
+            <a href="#projects" class="btn btn-secondary btn-lg">
+              <span>Explore Projects</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Social Links -->
+          <div class="hero-socials" aria-label="Social profiles">
+            <a
+              href="https://github.com/rajithapalani0419"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="Visit Rajitha Palani's GitHub profile"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/rajitha-palani-919961422"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+              aria-label="Visit Rajitha Palani's LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="mailto:rajithapalani0419@gmail.com"
+              class="social-pill"
+              aria-label="Send an email to rajithapalani0419@gmail.com"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>Email</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Professional Profile Card -->
+        <aside class="profile-card reveal reveal-delay-1" aria-label="Professional Profile Summary">
+          <div class="profile-card-header">
+            <span class="mono-tag">PROFILE // 2025–2029</span>
+            <span class="verified-badge" title="Education status">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Pursuing</span>
+            </span>
+          </div>
+
+          <div class="profile-avatar-wrap">
+            <div class="avatar-ring" aria-hidden="true"></div>
+            <!--
+              EDIT: To add your real headshot photo:
+              1. Save your photo as assets/profile.jpg
+              2. Replace the <div class="profile-avatar"> below with:
+                 <img src="assets/profile.jpg" alt="Portrait of Rajitha Palani" class="profile-avatar-img" />
+            -->
+            <div class="profile-avatar" role="img" aria-label="Initials avatar placeholder for Rajitha Palani">
+              <span class="avatar-initials">RP</span>
+              <span class="avatar-subtitle">Add Photo</span>
+            </div>
+            <span class="avatar-status" title="Availability indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="profile-identity">
+            <h2 class="profile-name">Rajitha Palani</h2>
+            <p class="profile-role">B.Tech AI &amp; ML · 2nd Year</p>
+            <p class="profile-location">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Singarayakonda, Andhra Pradesh (AP)</span>
+            </p>
+          </div>
+
+          <dl class="profile-facts">
+            <div class="fact-item fact-item-wide">
+              <dt>Institution</dt>
+              <dd>QIS College of Engineering and Technology</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Degree</dt>
+              <dd>B.Tech (AI &amp; ML)</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Academic Year</dt>
+              <dd>2nd Year (Pursuing)</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Current CGPA</dt>
+              <dd class="fact-highlight">8.5</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Target Role</dt>
+              <dd>Machine Learning Engineer</dd>
+            </div>
+          </dl>
+
+          <div class="profile-tags" aria-label="Technical skills">
+            <span class="chip">Python</span>
+            <span class="chip">Java</span>
+            <span class="chip">C</span>
+            <span class="chip">SQL</span>
+          </div>
+
+          <div class="profile-card-footer">
+            <a
+              href="https://github.com/rajithapalani0419"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-link-btn"
+              aria-label="GitHub Profile"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/rajitha-palani-919961422"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card-link-btn"
+              aria-label="LinkedIn Profile"
+            >
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span>Scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ==================== ABOUT ME ==================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">01 · About Me</span>
+          <h2 class="section-title">Building Strong Foundations in <span class="gradient-text">AI &amp; Engineering</span></h2>
+          <p class="section-subtitle">
+            [Replace this line with a brief headline summarizing your learning focus or career direction.]
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-copy glass-card reveal">
+            <h3>About Me</h3>
+            <!-- EDIT: Add your personal career objective and interests below -->
+            <p>
+              I am <strong>Rajitha Palani</strong>, a <strong>2nd-year B.Tech</strong> student in
+              <strong>Artificial Intelligence and Machine Learning</strong> at
+              <strong>QIS College of Engineering and Technology</strong>. I am currently developing
+              my technical foundation in <strong>Python</strong>, <strong>Java</strong>,
+              <strong>C</strong>, and <strong>SQL</strong>.
+            </p>
+            <p>
+              I am passionate about programming, Artificial Intelligence, and Machine Learning, and
+              am focused on building practical projects as I work toward becoming a Machine Learning Engineer.
+            </p>
+
+            <!-- EDIT: Replace with your top 3 real strengths -->
+            <div class="strengths-grid">
+              <div class="strength-item">
+                <div class="strength-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 0 6h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1 0-6h1V6a4 4 0 0 1 4-4z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>[Strength 1 — e.g., Analytical Thinking]</h4>
+                  <p>[Briefly explain how you apply this strength in coursework or projects.]</p>
+                </div>
+              </div>
+
+              <div class="strength-item">
+                <div class="strength-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h4>[Strength 2 — e.g., Problem Solving]</h4>
+                  <p>[Add details about your coding practice, projects, or approach to learning.]</p>
+                </div>
+              </div>
+
+              <div class="strength-item">
+                <div class="strength-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h4>[Strength 3 — e.g., Collaboration]</h4>
+                  <p>[Mention teamwork, clubs, college events, or group assignments.]</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!--
+            EDIT: Add your real numbers inside data-target (e.g., data-target="8.4" data-decimals="1")
+            to automatically enable smooth count-up animation. Leave blank until you add real data.
+          -->
+          <div class="stats-panel reveal reveal-delay-1">
+            <div class="stat-card glass-card">
+              <div class="stat-value">
+                <span class="counter" data-target="4" data-decimals="0">0</span>
+              </div>
+              <p class="stat-label">Technical Skills</p>
+              <span class="stat-note">Python · Java · C · SQL</span>
+            </div>
+
+            <div class="stat-card glass-card">
+              <div class="stat-value">
+                <span class="counter" data-target="1" data-decimals="0">0</span>
+              </div>
+              <p class="stat-label">Completed Project</p>
+              <span class="stat-note">AI &amp; ML Academic Project</span>
+            </div>
+
+            <div class="stat-card glass-card">
+              <div class="stat-value">
+                <span class="counter" data-target="4" data-decimals="0">0</span>
+              </div>
+              <p class="stat-label">Certifications</p>
+              <span class="stat-note">CSS · Python · JavaScript · SQL</span>
+            </div>
+
+            <div class="stat-card glass-card">
+              <div class="stat-value">
+                <span class="counter" data-target="8.5" data-decimals="1">0</span><span class="stat-suffix">/10</span>
+              </div>
+              <p class="stat-label">Current CGPA</p>
+              <span class="stat-note">2nd Year (Pursuing)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAREER OBJECTIVE ==================== -->
+    <section class="section section-alt" id="career-objective">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">02 · Career Objective</span>
+          <h2 class="section-title">Career <span class="gradient-text">Objective</span></h2>
+          <p class="section-subtitle">
+            Focused direction guiding my academic learning, programming practice, and project building.
+          </p>
+        </div>
+
+        <div class="objective-card glass-card reveal reveal-delay-1">
+          <div class="objective-accent-line" aria-hidden="true"></div>
+          <div class="objective-top">
+            <div class="objective-goal-group">
+              <div class="objective-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="objective-label">Career Goal</span>
+                <h3 class="objective-goal">Machine Learning Engineer</h3>
+              </div>
+            </div>
+            <span class="objective-pill">B.Tech AI &amp; ML</span>
+          </div>
+
+          <blockquote class="objective-quote">
+            &ldquo;My goal is to become a Machine Learning Engineer. I am passionate about programming,
+            Artificial Intelligence and Machine Learning. I want to improve my technical skills and
+            build practical projects.&rdquo;
+          </blockquote>
+
+          <div class="objective-focus-row" aria-label="Objective focus areas">
+            <span class="chip">Programming</span>
+            <span class="chip">Artificial Intelligence</span>
+            <span class="chip">Machine Learning</span>
+            <span class="chip">Practical Projects</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">03 · Education</span>
+          <h2 class="section-title">Academic <span class="gradient-text">Background</span></h2>
+          <p class="section-subtitle">
+            Academic background at QIS College of Engineering and Technology — edit remaining dates, scores, and coursework below.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <!-- B.Tech Education -->
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-badge current">2nd Year (Pursuing)</span>
+                  <h3>B.Tech in Artificial Intelligence and Machine Learning</h3>
+                  <p class="timeline-org">QIS College of Engineering and Technology</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="mono-tag">2025 – 2029</span>
+                  <span class="score-pill">CGPA: 8.5</span>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                [Optional: Add your current semester, clubs, lab work, or activities at QIS College of Engineering and Technology.]
+              </p>
+              <div class="coursework-wrap">
+                <span class="coursework-label">Relevant Coursework (edit to match your syllabus):</span>
+                <div class="tag-row">
+                  <span class="chip">[Course 1]</span>
+                  <span class="chip">[Course 2]</span>
+                  <span class="chip">[Course 3]</span>
+                  <span class="chip">[Course 4]</span>
+                  <span class="chip">[Course 5]</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- EDIT: Class XII Education -->
+          <article class="timeline-item reveal reveal-delay-1">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-badge">Completed</span>
+                  <h3>Higher Secondary Certificate (Class XII) — [Your Stream / Board]</h3>
+                  <p class="timeline-org">[Your Senior Secondary School Name], [Your City]</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="mono-tag">[Start Year – End Year]</span>
+                  <span class="score-pill">Score: [Your %]</span>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                [Optional: Mention your subjects, stream, or verified academic honors.]
+              </p>
+            </div>
+          </article>
+
+          <!-- EDIT: Class X Education -->
+          <article class="timeline-item reveal reveal-delay-2">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="timeline-card glass-card">
+              <div class="timeline-top">
+                <div>
+                  <span class="timeline-badge">Completed</span>
+                  <h3>Secondary School Certificate (Class X) — [Your Board]</h3>
+                  <p class="timeline-org">[Your High School Name], [Your City]</p>
+                </div>
+                <div class="timeline-meta">
+                  <span class="mono-tag">[Completion Year]</span>
+                  <span class="score-pill">Score: [Your %]</span>
+                </div>
+              </div>
+              <p class="timeline-desc">
+                [Optional: Add your school achievements or co-curricular activities.]
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS ==================== -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">04 · Technical Skills</span>
+          <h2 class="section-title">Programming <span class="gradient-text">Languages</span></h2>
+          <p class="section-subtitle">
+            Core programming languages I am currently working with — add new frameworks and tools here as I progress through my B.Tech program.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter technical skills">
+          <button type="button" class="filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All Skills (4)</button>
+          <button type="button" class="filter-btn" data-skill-filter="programming" role="tab" aria-selected="false">Programming</button>
+          <button type="button" class="filter-btn" data-skill-filter="database" role="tab" aria-selected="false">Database</button>
+        </div>
+
+        <!-- Technical Skill Cards -->
+        <div class="skills-grid skills-grid-languages skills-grid-4" id="skillsGrid">
+          <!-- Python -->
+          <article class="skill-card lang-card glass-card reveal" data-skill-category="programming">
+            <div class="lang-card-top">
+              <div class="lang-badge lang-python" aria-hidden="true">PY</div>
+              <span class="lang-tag">Programming</span>
+            </div>
+            <h3 class="lang-title">Python</h3>
+            <p class="skill-note">
+              [Add the topics, coursework, or mini-projects where you have used Python.]
+            </p>
+            <div class="lang-accent-bar" aria-hidden="true">
+              <div class="lang-accent-fill lang-fill-python"></div>
+            </div>
+          </article>
+
+          <!-- Java -->
+          <article class="skill-card lang-card glass-card reveal reveal-delay-1" data-skill-category="programming">
+            <div class="lang-card-top">
+              <div class="lang-badge lang-java" aria-hidden="true">JV</div>
+              <span class="lang-tag">Programming</span>
+            </div>
+            <h3 class="lang-title">Java</h3>
+            <p class="skill-note">
+              [Add the topics, coursework, or mini-projects where you have used Java.]
+            </p>
+            <div class="lang-accent-bar" aria-hidden="true">
+              <div class="lang-accent-fill lang-fill-java"></div>
+            </div>
+          </article>
+
+          <!-- C -->
+          <article class="skill-card lang-card glass-card reveal reveal-delay-2" data-skill-category="programming">
+            <div class="lang-card-top">
+              <div class="lang-badge lang-c" aria-hidden="true">C</div>
+              <span class="lang-tag">Programming</span>
+            </div>
+            <h3 class="lang-title">C</h3>
+            <p class="skill-note">
+              [Add the topics, coursework, or lab programs where you have used C.]
+            </p>
+            <div class="lang-accent-bar" aria-hidden="true">
+              <div class="lang-accent-fill lang-fill-c"></div>
+            </div>
+          </article>
+
+          <!-- SQL -->
+          <article class="skill-card lang-card glass-card reveal" data-skill-category="database">
+            <div class="lang-card-top">
+              <div class="lang-badge lang-sql" aria-hidden="true">SQL</div>
+              <span class="lang-tag">Database</span>
+            </div>
+            <h3 class="lang-title">SQL</h3>
+            <p class="skill-note">
+              [Add the topics, coursework, or queries where you have used SQL.]
+            </p>
+            <div class="lang-accent-bar" aria-hidden="true">
+              <div class="lang-accent-fill lang-fill-sql"></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="skills-edit-note reveal">
+          Add additional tools, libraries, or AI/ML skills in <code>index.html</code> as you learn them.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">05 · Projects</span>
+          <h2 class="section-title">Academic <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">
+            Completed academic project work — with editable slots ready for future projects and technical details.
+          </p>
+        </div>
+
+        <div class="projects-grid projects-grid-2" id="projectsGrid">
+          <!-- Featured Academic Project -->
+          <article class="project-card glass-card reveal" data-project-category="ml" data-project-id="milk-quality">
+            <div class="project-visual visual-indigo">
+              <span class="project-category-badge">AI and ML Academic Project</span>
+              <span class="project-metric badge-completed">Completed</span>
+              <svg class="visual-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M32 10C32 10 15 29 15 41a17 17 0 0 0 34 0C49 29 32 10 32 10z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+                <polyline points="22 41 28 41 31 35 35 46 38 41 42 41" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-status-row">
+                <span class="project-status-pill">
+                  <span class="status-dot-sm" aria-hidden="true"></span>
+                  <span>Project Status: Completed</span>
+                </span>
+              </div>
+              <h3>Smart Milk Quality Monitoring System</h3>
+              <p>
+                [Editable Description: Describe the objective, workflow, and outcome of your Smart Milk Quality Monitoring System project.]
+              </p>
+              <div class="tag-row">
+                <span class="chip">[Technology 1]</span>
+                <span class="chip">[Technology 2]</span>
+                <span class="chip">[Technology 3]</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm open-project-modal" data-project-id="milk-quality">View Details</button>
+                <a href="https://github.com/rajithapalani0419" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Open Slot for Future Project -->
+          <article class="project-card project-card-placeholder glass-card reveal reveal-delay-1" data-project-category="ml">
+            <div class="project-placeholder-body">
+              <div class="placeholder-plus" aria-hidden="true">+</div>
+              <h3>[Add Your Next Project]</h3>
+              <p>
+                Copy the project card above in <code>index.html</code> and add its details to
+                <code>PROJECT_DETAILS</code> in <code>script.js</code> when you complete another project.
+              </p>
+              <div class="tag-row" style="justify-content: center;">
+                <span class="chip">[Category]</span>
+                <span class="chip">[Status]</span>
+                <span class="chip">[Technology]</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATIONS ==================== -->
+    <section class="section section-alt" id="certifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">06 · Certifications</span>
+          <h2 class="section-title">Licenses &amp; <span class="gradient-text">Credentials</span></h2>
+          <p class="section-subtitle">
+            Completed certifications in CSS, Python, JavaScript, and SQL.
+          </p>
+        </div>
+
+        <div class="certs-grid certs-grid-4">
+          <!-- Certificate 1: CSS -->
+          <article class="cert-card glass-card reveal">
+            <div class="cert-top">
+              <div class="cert-issuer-badge issuer-indigo" aria-hidden="true">CSS</div>
+              <span class="mono-tag">[Year]</span>
+            </div>
+            <h3>CSS Certification</h3>
+            <p class="cert-org">[Issuing Organization]</p>
+            <p class="cert-id">Credential ID: <span>[Add Credential ID]</span></p>
+            <a href="#certifications" class="cert-link">
+              [Add Verification URL] <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Certificate 2: Python -->
+          <article class="cert-card glass-card reveal reveal-delay-1">
+            <div class="cert-top">
+              <div class="cert-issuer-badge issuer-cyan" aria-hidden="true">PY</div>
+              <span class="mono-tag">[Year]</span>
+            </div>
+            <h3>Python Certification</h3>
+            <p class="cert-org">[Issuing Organization]</p>
+            <p class="cert-id">Credential ID: <span>[Add Credential ID]</span></p>
+            <a href="#certifications" class="cert-link">
+              [Add Verification URL] <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Certificate 3: JavaScript -->
+          <article class="cert-card glass-card reveal reveal-delay-2">
+            <div class="cert-top">
+              <div class="cert-issuer-badge issuer-amber" aria-hidden="true">JS</div>
+              <span class="mono-tag">[Year]</span>
+            </div>
+            <h3>JavaScript Certification</h3>
+            <p class="cert-org">[Issuing Organization]</p>
+            <p class="cert-id">Credential ID: <span>[Add Credential ID]</span></p>
+            <a href="#certifications" class="cert-link">
+              [Add Verification URL] <span aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <!-- Certificate 4: SQL -->
+          <article class="cert-card glass-card reveal">
+            <div class="cert-top">
+              <div class="cert-issuer-badge issuer-emerald" aria-hidden="true">SQL</div>
+              <span class="mono-tag">[Year]</span>
+            </div>
+            <h3>SQL Certification</h3>
+            <p class="cert-org">[Issuing Organization]</p>
+            <p class="cert-id">Credential ID: <span>[Add Credential ID]</span></p>
+            <a href="#certifications" class="cert-link">
+              [Add Verification URL] <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOFT SKILLS ==================== -->
+    <section class="section" id="soft-skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">07 · Soft Skills</span>
+          <h2 class="section-title">Personal &amp; <span class="gradient-text">Soft Skills</span></h2>
+          <p class="section-subtitle">
+            Replace these editable placeholders with your genuine interpersonal and workplace strengths.
+          </p>
+        </div>
+
+        <div class="mini-grid-4">
+          <article class="mini-card mini-card-placeholder glass-card reveal">
+            <div class="mini-icon" aria-hidden="true">01</div>
+            <h3>[Soft Skill 1]</h3>
+            <p>[Briefly note how you demonstrate this skill in college or group work.]</p>
+          </article>
+          <article class="mini-card mini-card-placeholder glass-card reveal reveal-delay-1">
+            <div class="mini-icon" aria-hidden="true">02</div>
+            <h3>[Soft Skill 2]</h3>
+            <p>[Add an authentic example or remove this card if not needed.]</p>
+          </article>
+          <article class="mini-card mini-card-placeholder glass-card reveal reveal-delay-2">
+            <div class="mini-icon" aria-hidden="true">03</div>
+            <h3>[Soft Skill 3]</h3>
+            <p>[Add an authentic example or remove this card if not needed.]</p>
+          </article>
+          <article class="mini-card mini-card-placeholder glass-card reveal">
+            <div class="mini-icon" aria-hidden="true">04</div>
+            <h3>[Soft Skill 4]</h3>
+            <p>[Add an authentic example or remove this card if not needed.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS ==================== -->
+    <section class="section section-alt" id="achievements">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">08 · Achievements</span>
+          <h2 class="section-title">Milestones &amp; <span class="gradient-text">Achievements</span></h2>
+          <p class="section-subtitle">
+            Add only verified awards, hackathon recognitions, scholarships, or milestones you have earned.
+          </p>
+        </div>
+
+        <div class="mini-grid-3">
+          <article class="mini-card glass-card reveal">
+            <div class="mini-card-top">
+              <div class="mini-icon mini-icon-emerald" aria-hidden="true">★</div>
+              <span class="mono-tag">[Year]</span>
+            </div>
+            <h3>Drawing Certificate</h3>
+            <p class="mini-org">[Event / Organization]</p>
+            <p>[Add a concise description of your Drawing Certificate.]</p>
+          </article>
+
+          <article class="mini-card mini-card-placeholder glass-card reveal reveal-delay-1">
+            <div class="mini-card-top">
+              <div class="mini-icon mini-icon-cyan" aria-hidden="true">★</div>
+              <span class="mono-tag">[Year]</span>
+            </div>
+            <h3>[Achievement 2]</h3>
+            <p class="mini-org">[Event / Organization]</p>
+            <p>[Add a concise description or remove this card if not needed.]</p>
+          </article>
+
+          <article class="mini-card mini-card-placeholder glass-card reveal reveal-delay-2">
+            <div class="mini-card-top">
+              <div class="mini-icon" aria-hidden="true">★</div>
+              <span class="mono-tag">[Year]</span>
+            </div>
+            <h3>[Achievement 3]</h3>
+            <p class="mini-org">[Event / Organization]</p>
+            <p>[Add a concise description or remove this card if not needed.]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LANGUAGES KNOWN ==================== -->
+    <section class="section" id="languages">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">09 · Languages Known</span>
+          <h2 class="section-title">Languages <span class="gradient-text">Known</span></h2>
+          <p class="section-subtitle">
+            Edit these cards with the spoken/written languages you know and your comfort level.
+          </p>
+        </div>
+
+        <div class="mini-grid-3">
+          <article class="mini-card mini-card-placeholder glass-card reveal">
+            <div class="mini-card-top">
+              <div class="mini-icon" aria-hidden="true">L1</div>
+              <span class="mono-tag">[Level]</span>
+            </div>
+            <h3>[Language 1]</h3>
+            <p>[e.g., Speak / Read / Write]</p>
+          </article>
+
+          <article class="mini-card mini-card-placeholder glass-card reveal reveal-delay-1">
+            <div class="mini-card-top">
+              <div class="mini-icon mini-icon-cyan" aria-hidden="true">L2</div>
+              <span class="mono-tag">[Level]</span>
+            </div>
+            <h3>[Language 2]</h3>
+            <p>[e.g., Speak / Read / Write]</p>
+          </article>
+
+          <article class="mini-card mini-card-placeholder glass-card reveal reveal-delay-2">
+            <div class="mini-card-top">
+              <div class="mini-icon mini-icon-emerald" aria-hidden="true">L3</div>
+              <span class="mono-tag">[Level]</span>
+            </div>
+            <h3>[Language 3 — Optional]</h3>
+            <p>[e.g., Speak / Read / Write — or remove]</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ME ==================== -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">10 · Contact Me</span>
+          <h2 class="section-title">Let&apos;s Connect for <span class="gradient-text">Internships &amp; Placements</span></h2>
+          <p class="section-subtitle">
+            Reach out to Rajitha Palani via email, GitHub, LinkedIn, or the message form below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Column -->
+          <div class="contact-info reveal">
+            <div class="contact-card glass-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div class="contact-card-body">
+                <span class="contact-label">Email</span>
+                <a href="mailto:rajithapalani0419@gmail.com" class="contact-value" id="emailAddress">rajithapalani0419@gmail.com</a>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn" aria-label="Copy email address">Copy</button>
+            </div>
+
+            <div class="contact-card glass-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </div>
+              <div class="contact-card-body">
+                <span class="contact-label">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/rajitha-palani-919961422" target="_blank" rel="noopener noreferrer" class="contact-value">linkedin.com/in/rajitha-palani-919961422</a>
+              </div>
+            </div>
+
+            <div class="contact-card glass-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+              </div>
+              <div class="contact-card-body">
+                <span class="contact-label">GitHub</span>
+                <a href="https://github.com/rajithapalani0419" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/rajithapalani0419</a>
+              </div>
+            </div>
+
+            <!-- EDIT: Replace location and availability -->
+            <div class="contact-card glass-card">
+              <div class="contact-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="contact-card-body">
+                <span class="contact-label">Location</span>
+                <span class="contact-value">Singarayakonda, Andhra Pradesh (AP)</span>
+              </div>
+            </div>
+
+            <div class="placement-callout glass-card">
+              <h4>Resume Download</h4>
+              <p>Replace <code>assets/resume.pdf</code> with your final ATS-friendly resume PDF.</p>
+              <a
+                href="assets/resume.pdf"
+                download="Rajitha_Palani_Resume.pdf"
+                class="btn btn-primary btn-sm"
+              >
+                Download Resume (PDF)
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact Form Column -->
+          <form class="contact-form glass-card reveal reveal-delay-1" id="contactForm" novalidate>
+            <h3>Send a Message</h3>
+            <p class="form-intro">Have an internship opportunity, project idea, or question? Send a quick note below.</p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="senderName">Your Name</label>
+                <input type="text" id="senderName" name="name" placeholder="Enter your name" required autocomplete="name" />
+                <span class="field-error" id="nameError" role="alert"></span>
+              </div>
+              <div class="form-group">
+                <label for="senderEmail">Email Address</label>
+                <input type="email" id="senderEmail" name="email" placeholder="you@example.com" required autocomplete="email" />
+                <span class="field-error" id="emailError" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="messageSubject">Subject</label>
+              <input type="text" id="messageSubject" name="subject" placeholder="Internship Opportunity / Collaboration" required />
+              <span class="field-error" id="subjectError" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="messageBody">Message</label>
+              <textarea id="messageBody" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+              <span class="field-error" id="messageError" role="alert"></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-lg">
+                <span>Send Message</span>
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <span class="form-note">Opens a ready confirmation &amp; optional email draft.</span>
+            </div>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">&lt;AI/&gt;</span>
+          <span class="brand-text">Rajitha<span class="brand-accent">.ml</span></span>
+        </a>
+        <p>2nd-Year B.Tech AI &amp; ML Student · QIS College of Engineering and Technology.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#career-objective">Objective</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#soft-skills">Soft Skills</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#languages">Languages</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="https://github.com/rajithapalani0419" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/rajitha-palani-919961422" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:rajithapalani0419@gmail.com">Email</a>
+        <a href="assets/resume.pdf" download="Rajitha_Palani_Resume.pdf">Resume</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Rajitha Palani. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Project Details Modal -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog glass-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-meta">
+        <span class="mono-tag" id="modalCategory">[Category]</span>
+        <span class="score-pill" id="modalMetric">[Your Metric]</span>
+      </div>
+      <h3 class="modal-title" id="modalTitle">[Project Title]</h3>
+      <p class="modal-summary" id="modalSummary"></p>
+
+      <div class="modal-section">
+        <h4>Problem Statement</h4>
+        <p id="modalProblem"></p>
+      </div>
+
+      <div class="modal-section">
+        <h4>Approach &amp; Implementation</h4>
+        <ul class="modal-list" id="modalHighlights"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4>Tech Stack</h4>
+        <div class="tag-row" id="modalStack"></div>
+      </div>
+
+      <div class="modal-actions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modalGithub">
+          View Source on GitHub ↗
+        </a>
+        <button type="button" class="btn btn-secondary" id="modalDone">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
